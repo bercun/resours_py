@@ -364,7 +364,12 @@ class CpuTemperatureReader:
 
     def _read_hwmon(self):
         """Lee temperatura del CPU directamente con HardwareMonitor (LibreHardwareMonitorLib)."""
-        if self._hwmon_computer is None or self._hwmon_failed:
+        if (
+            self._hwmon_computer is None
+            or self._hwmon_hw_type is None
+            or self._hwmon_sensor_type is None
+            or self._hwmon_failed
+        ):
             return None
         try:
             candidates = []
@@ -752,8 +757,8 @@ class SystemMonitorApp(ctk.CTk):
             util = pynvml.nvmlDeviceGetUtilizationRates(handle)
             temp = pynvml.nvmlDeviceGetTemperature(handle, pynvml.NVML_TEMPERATURE_GPU)
 
-            total_mb = mem_info.total / (1024 * 1024)
-            used_mb = mem_info.used / (1024 * 1024)
+            total_mb = float(mem_info.total) / (1024 * 1024)
+            used_mb = float(mem_info.used) / (1024 * 1024)
             vram_percent = (used_mb / total_mb) * 100 if total_mb > 0 else 0
 
             short_name = name.replace("NVIDIA GeForce ", "").replace("NVIDIA ", "")
