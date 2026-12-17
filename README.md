@@ -18,7 +18,7 @@ El fragmento de código seleccionado es responsable de iterar sobre las claves d
 2.  **Lógica de Promoción:**
     *   La lógica central verifica dos condiciones simultáneamente:
         a.  `os.path.basename(exe).lower().startswith("python")`: Verifica si la ruta ejecutable apunta a un archivo cuyo nombre comienza con "python" (sin distinguir entre mayúsculas y minúsculas), sugiriendo que es una herramienta o intérprete relacionado con Python.
-        b.  `tip.startswith(("CPU", "System Monitor"))`: Verifica si la cadena `InitialTooltip` comienza con "CPU" o "System Monitor".
+        b.  `tip.startswith(("CPU", "GPU", "System Monitor"))`: Verifica si la cadena `InitialTooltip` comienza con `"CPU"`, `"GPU"` o `"System Monitor"` (fijando tanto el ícono de temperatura de CPU como el de GPU junto al reloj en Windows 11).
 
 3.  **Acción:**
     *   Si **ambas** condiciones son verdaderas, el script ejecuta:
@@ -31,4 +31,4 @@ El fragmento de código seleccionado es responsable de iterar sobre las claves d
 En términos sencillos, esta función actúa como un **Promotor de Recursos**. Escanea entradas de registro buscando herramientas que sean a la vez relacionadas con Python *y* asociadas con funciones centrales de monitoreo (CPU/System Monitor). Cuando las encuentra, las marca en el Registro de Windows para señalar su importancia o estado preferido.
 
 ---
-***Nota:*** *Esta funcionalidad depende en gran medida del módulo `winreg` y asume un conocimiento operativo del Registro de Windows.*# resours_py
+***Nota:*** *Esta funcionalidad depende en gran medida del módulo `winreg` y asume un conocimiento operativo del Registro de Windows.*
